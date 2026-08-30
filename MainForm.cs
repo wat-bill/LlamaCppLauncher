@@ -50,6 +50,8 @@ public class MainForm : Form
     public MainForm()
     {
         Text = "llama.cpp 参数配置器";
+        AutoScaleDimensions = new SizeF(96F, 96F);   // 96 DPI 设计基准；PerMonitorV2 下窗口迁至高 DPI 屏幕时按比例整体缩放，字体不再被切
+        AutoScaleMode = AutoScaleMode.Dpi;
         Size = new Size(1170, 950);   // 初始宽度 +100（1070→1170），窗高保持 950
         MinimumSize = new Size(900, 620);
         StartPosition = FormStartPosition.CenterScreen;
@@ -109,7 +111,7 @@ public class MainForm : Form
         {
             Text = "路径配置",
             Dock = DockStyle.Top,
-            Height = 22,
+            Height = 26,   // v39：22→26，+4px 余量
             Font = new System.Drawing.Font(Font, System.Drawing.FontStyle.Bold),
             BackColor = SystemColors.ControlLight,
             TextAlign = System.Drawing.ContentAlignment.MiddleLeft,
@@ -132,7 +134,7 @@ public class MainForm : Form
             Text = "浏览…",
             AutoSize = false,
             Width = 70,
-            Height = 26,
+            Height = 28,   // v39：26→28，+2px 与文本框更协调
             Margin = new Padding(12, 4, 4, 4),
         };
         tblPath.Controls.Add(_btnBrowseLlama, 2, 0);
@@ -145,7 +147,7 @@ public class MainForm : Form
             Text = "浏览…",
             AutoSize = false,
             Width = 70,
-            Height = 26,
+            Height = 28,   // v39：26→28，+2px 与文本框更协调
             Margin = new Padding(12, 4, 4, 4),
         };
         tblPath.Controls.Add(_btnBrowseModel, 2, 1);
@@ -166,7 +168,7 @@ public class MainForm : Form
             Text = "浏览…",
             AutoSize = false,
             Width = 70,
-            Height = 26,
+            Height = 28,   // v39：26→28，+2px 与文本框更协调
             Margin = new Padding(12, 4, 4, 4),
         };
         tblPath.Controls.Add(_btnBrowseMmproj, 2, 2);
@@ -280,6 +282,7 @@ public class MainForm : Form
         {
             AutoSize = true,
             Margin = new Padding(0),
+            Padding = new Padding(0, 0, 0, 2),   // v39：底部留 2px，防下伸笔画被裁
             Text = "读取中…",
         };
         pMem.Controls.Add(_lblMem);
@@ -305,6 +308,7 @@ public class MainForm : Form
             AutoSize = true,
             MaximumSize = new System.Drawing.Size(500, 0),   // 限宽让多卡信息在右列内自动换行
             Margin = new Padding(0),
+            Padding = new Padding(0, 0, 0, 2),   // v39：底部留 2px，防下伸笔画被裁
             Text = "读取中…",
         };
         pGpu.Controls.Add(_lblGpu);
@@ -401,8 +405,8 @@ public class MainForm : Form
         const int colW = 490;     // 单列宽度
         const int labelW = 210;   // 标签宽度
         const int ctrlW = 200;    // 取值框（文本框/下拉框）宽度（较之前缩小）
-        const int rowH = 28;
-        const int headerH = 28;
+        const int rowH = 30;     // v39：+2px 行距，缓解另一台电脑的「压缩感」并给文字余量
+        const int headerH = 30;  // v39：+2px
         const int totalW = colW * 2;
 
         int y = 0;
@@ -499,7 +503,7 @@ public class MainForm : Form
         {
             Location = new System.Drawing.Point(x0 + 6, ry + 4),
             Width = 22,
-            Height = 20,
+            Height = 22,   // v39：+2px
             Text = "",
             Tag = col,
         };
@@ -507,9 +511,9 @@ public class MainForm : Form
 
         var lbl = new Label
         {
-            Location = new System.Drawing.Point(x0 + 32, ry + 5),
+            Location = new System.Drawing.Point(x0 + 32, ry + 4),   // v39：ry+4 让 22px 高标签在 30px 行内垂直居中
             Width = labelW,
-            Height = 18,
+            Height = 22,   // v39：18→22，+4px 余量，另一台电脑字体较高时不再切底
             AutoEllipsis = true,
             Text = $"{p.Flag}  {p.Name}",
             Tag = col,
@@ -524,7 +528,7 @@ public class MainForm : Form
             {
                 Location = new System.Drawing.Point(ctrlX, ry + 3),
                 Width = ctrlW,
-                Height = 22,
+                Height = 24,   // v39：+2px
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 Tag = col,
             };
@@ -540,7 +544,7 @@ public class MainForm : Form
             {
                 Location = new System.Drawing.Point(ctrlX, ry + 3),
                 Width = ctrlW,
-                Height = 22,
+                Height = 24,   // v39：+2px
                 Text = p.DefaultValue,
                 Tag = col,
             };

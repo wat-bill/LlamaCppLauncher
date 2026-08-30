@@ -89,9 +89,41 @@
       "enabled": false,
       "value": ""
     },
+    "temp": {
+      "enabled": false,
+      "value": "0.8"
+    },
+    "top-k": {
+      "enabled": false,
+      "value": "40"
+    },
+    "top-p": {
+      "enabled": false,
+      "value": "0.95"
+    },
+    "min-p": {
+      "enabled": false,
+      "value": "0.05"
+    },
+    "repeat-penalty": {
+      "enabled": false,
+      "value": "1.0"
+    },
+    "reasoning": {
+      "enabled": false,
+      "value": "auto"
+    },
+    "reasoning-effort": {
+      "enabled": false,
+      "value": "medium"
+    },
+    "reasoning-budget": {
+      "enabled": false,
+      "value": "-1"
+    },
     "spec-type": {
       "enabled": false,
-      "value": "none"
+      "value": "draft-mtp"
     },
     "spec-draft-model": {
       "enabled": false,

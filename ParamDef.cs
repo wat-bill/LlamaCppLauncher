@@ -87,7 +87,7 @@ public static class ParamDefs
         new() { Group = "E · 推理 / 思考参数（serve 适用）", Key = "reasoning-budget", Name = "思考预算", Flag = "--reasoning-budget", Type = ParamType.Value, DefaultValue = "-1", Comment = "思考 token 预算（-1=不限, 0=立刻结束, N>0=预算值）" },
 
         // ===== 组 F · 推测解码（MTP 提速 decode） =====
-        new() { Group = "F · 推测解码", Key = "spec-type", Name = "推测解码类型", Flag = "--spec-type", Type = ParamType.Value, DefaultValue = "none", Comment = "推测解码类型，含 draft-mtp（Qwen3.8 走这个）等" },
+        new() { Group = "F · 推测解码", Key = "spec-type", Name = "推测解码类型", Flag = "--spec-type", Type = ParamType.Value, DefaultValue = "draft-mtp", Comment = "推测解码类型，含 draft-mtp（Qwen3.8 走这个）等" },
         new() { Group = "F · 推测解码", Key = "spec-draft-model", Name = "草稿模型", Flag = "--spec-draft-model", Type = ParamType.Value, DefaultValue = "", Comment = "草稿模型路径" },
         new() { Group = "F · 推测解码", Key = "spec-draft-n-max", Name = "草稿 token 数", Flag = "--spec-draft-n-max", Type = ParamType.Value, DefaultValue = "3", Comment = "每次推测的草稿 token 数" },
 
