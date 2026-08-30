@@ -1,0 +1,121 @@
+{
+  "configName": "default",
+  "llamaCppFolder": "",
+  "modelPath": "",
+  "mmprojPath": "",
+  "mmprojEnabled": false,
+  "Params": {
+    "n-gpu-layers": {
+      "enabled": false,
+      "value": "auto"
+    },
+    "n-cpu-moe": {
+      "enabled": false,
+      "value": ""
+    },
+    "cpu-moe": {
+      "enabled": false,
+      "value": ""
+    },
+    "split-mode": {
+      "enabled": false,
+      "value": "layer"
+    },
+    "tensor-split": {
+      "enabled": false,
+      "value": ""
+    },
+    "main-gpu": {
+      "enabled": false,
+      "value": "0"
+    },
+    "flash-attn": {
+      "enabled": false,
+      "value": "auto"
+    },
+    "fit": {
+      "enabled": false,
+      "value": ""
+    },
+    "op-offload": {
+      "enabled": false,
+      "value": ""
+    },
+    "load-mode": {
+      "enabled": false,
+      "value": "auto"
+    },
+    "cache-type-k": {
+      "enabled": false,
+      "value": "f16"
+    },
+    "cache-type-v": {
+      "enabled": false,
+      "value": "f16"
+    },
+    "kv-offload": {
+      "enabled": false,
+      "value": ""
+    },
+    "ctx-size": {
+      "enabled": false,
+      "value": "4096"
+    },
+    "n-predict": {
+      "enabled": false,
+      "value": "256"
+    },
+    "batch-size": {
+      "enabled": false,
+      "value": "2048"
+    },
+    "ubatch-size": {
+      "enabled": false,
+      "value": "512"
+    },
+    "threads": {
+      "enabled": false,
+      "value": "8"
+    },
+    "threads-batch": {
+      "enabled": false,
+      "value": "8"
+    },
+    "jinja": {
+      "enabled": true,
+      "value": ""
+    },
+    "chat-template": {
+      "enabled": false,
+      "value": ""
+    },
+    "spec-type": {
+      "enabled": false,
+      "value": "none"
+    },
+    "spec-draft-model": {
+      "enabled": false,
+      "value": ""
+    },
+    "spec-draft-n-max": {
+      "enabled": false,
+      "value": "3"
+    },
+    "host": {
+      "enabled": false,
+      "value": "127.0.0.1"
+    },
+    "port": {
+      "enabled": false,
+      "value": "8080"
+    },
+    "api-key": {
+      "enabled": false,
+      "value": ""
+    },
+    "timeout": {
+      "enabled": false,
+      "value": "3600"
+    }
+  }
+}
