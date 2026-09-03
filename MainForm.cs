@@ -972,17 +972,10 @@ public class MainForm : Form
             }
             else // bool
             {
-                if (ui.chk.Checked)
-                {
-                    if (!string.IsNullOrEmpty(p.Flag))
-                        foreach (var t in p.Flag.Split(' ', System.StringSplitOptions.RemoveEmptyEntries))
-                            args.Add(t);
-                }
-                else if (!string.IsNullOrEmpty(p.FlagOff))
-                {
-                    foreach (var t in p.FlagOff.Split(' ', System.StringSplitOptions.RemoveEmptyEntries))
+                // 勾选才输出正向 flag；未勾选完全不输出，让 llama.cpp 走默认（不再输出否定形式）
+                if (ui.chk.Checked && !string.IsNullOrEmpty(p.Flag))
+                    foreach (var t in p.Flag.Split(' ', System.StringSplitOptions.RemoveEmptyEntries))
                         args.Add(t);
-                }
             }
         }
         return args;

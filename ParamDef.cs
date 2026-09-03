@@ -21,10 +21,8 @@ public class ParamDef
     public string Key { get; set; } = "";
     /// <summary>中文显示名</summary>
     public string Name { get; set; } = "";
-    /// <summary>启用时使用的 flag（value 类为 --xxx；bool 类为启用态 token，可含空格如 "-fit off" 由构建器拆分）</summary>
+    /// <summary>启用时使用的 flag（value 类为 --xxx；bool 类为启用态 token，可含空格由构建器拆分）</summary>
     public string Flag { get; set; } = "";
-    /// <summary>bool 类禁用时使用的 flag（如 --no-jinja）；为 null 表示禁用时不追加任何参数</summary>
-    public string? FlagOff { get; set; }
     /// <summary>参数类型</summary>
     public ParamType Type { get; set; } = ParamType.Value;
     /// <summary>预填默认值（文本框初始值）</summary>
@@ -49,17 +47,17 @@ public static class ParamDefs
         // ===== 组 A · 模型与硬件分配 =====
         new() { Group = "A · 模型与硬件分配", Key = "n-gpu-layers", Name = "GPU 层数", Flag = "--n-gpu-layers", Type = ParamType.Value, DefaultValue = "auto", Comment = "放进显存的层数：数字 / auto(自动) / all(全部)" },
         new() { Group = "A · 模型与硬件分配", Key = "n-cpu-moe", Name = "MoE 留 CPU 层数", Flag = "--n-cpu-moe", Type = ParamType.Value, DefaultValue = "", Comment = "MoE：把前 N 层专家权重留 CPU（仅 MoE 模型有效）" },
-        new() { Group = "A · 模型与硬件分配", Key = "cpu-moe", Name = "MoE 全留 CPU", Flag = "-cmoe", FlagOff = null, Type = ParamType.Bool, DefaultEnabled = false, Comment = "所有 MoE 专家权重都留 CPU" },
+        new() { Group = "A · 模型与硬件分配", Key = "cpu-moe", Name = "MoE 全留 CPU", Flag = "-cmoe", Type = ParamType.Bool, DefaultEnabled = false, Comment = "所有 MoE 专家权重都留 CPU" },
         new() { Group = "A · 模型与硬件分配", Key = "split-mode", Name = "多卡切分方式", Flag = "--split-mode", Type = ParamType.Value, DefaultValue = "layer", Options = new[] { "none", "layer", "row", "tensor" }, Comment = "多 GPU 切分：none(单卡)/layer(按层)/row(按行)/tensor(按张量)" },
         new() { Group = "A · 模型与硬件分配", Key = "tensor-split", Name = "各卡比例", Flag = "--tensor-split", Type = ParamType.Value, DefaultValue = "", Comment = "各卡权重分配比例，如 3,1" },
         new() { Group = "A · 模型与硬件分配", Key = "main-gpu", Name = "主 GPU", Flag = "--main-gpu", Type = ParamType.Value, DefaultValue = "0", Comment = "主 GPU 编号" },
         new() { Group = "A · 模型与硬件分配", Key = "flash-attn", Name = "Flash Attention", Flag = "-fa", Type = ParamType.Value, DefaultValue = "auto", DefaultEnabled = false, Options = new[] { "on", "off", "auto" }, Comment = "Flash Attention：on/off/auto（auto=按设备支持自动，长上下文预填充提速关键）" },
-        new() { Group = "A · 模型与硬件分配", Key = "fit", Name = "自动适配显存", Flag = "-fit", FlagOff = "-fit off", Type = ParamType.Bool, DefaultEnabled = false, Comment = "自动调整未设参数以适配显存" },
-        new() { Group = "A · 模型与硬件分配", Key = "op-offload", Name = "运算卸载设备", Flag = "--op-offload", FlagOff = "--no-op-offload", Type = ParamType.Bool, DefaultEnabled = false, Comment = "把 CPU 端张量运算卸载到设备" },
+        new() { Group = "A · 模型与硬件分配", Key = "fit", Name = "自动适配显存", Flag = "-fit", Type = ParamType.Bool, DefaultEnabled = false, Comment = "自动调整未设参数以适配显存" },
+        new() { Group = "A · 模型与硬件分配", Key = "op-offload", Name = "运算卸载设备", Flag = "--op-offload", Type = ParamType.Bool, DefaultEnabled = false, Comment = "把 CPU 端张量运算卸载到设备" },
         new() { Group = "A · 模型与硬件分配", Key = "load-mode", Name = "加载模式", Flag = "--load-mode", Type = ParamType.Value, DefaultValue = "auto", Options = new[] { "auto", "none", "mmap", "mlock", "mmap+mlock", "dio" }, Comment = "加载模式：auto/none/mmap/mlock/mmap+mlock/dio" },
         new() { Group = "A · 模型与硬件分配", Key = "cache-type-k", Name = "KV cache K 类型", Flag = "--cache-type-k", Type = ParamType.Value, DefaultValue = "f16", Options = new[] { "f32", "f16", "bf16", "q8_0", "q4_0", "q4_1", "iq4_nl", "q5_0", "q5_1" }, Comment = "KV cache K 数据类型 f32/f16/bf16/q8_0/q4_0…" },
         new() { Group = "A · 模型与硬件分配", Key = "cache-type-v", Name = "KV cache V 类型", Flag = "--cache-type-v", Type = ParamType.Value, DefaultValue = "f16", Options = new[] { "f32", "f16", "bf16", "q8_0", "q4_0", "q4_1", "iq4_nl", "q5_0", "q5_1" }, Comment = "KV cache V 数据类型" },
-        new() { Group = "A · 模型与硬件分配", Key = "kv-offload", Name = "KV cache 卸载", Flag = "-kvo", FlagOff = "-nkvo", Type = ParamType.Bool, DefaultEnabled = false, Comment = "是否启用 KV cache 卸载" },
+        new() { Group = "A · 模型与硬件分配", Key = "kv-offload", Name = "KV cache 卸载", Flag = "-kvo", Type = ParamType.Bool, DefaultEnabled = false, Comment = "是否启用 KV cache 卸载" },
 
         // ===== 组 B · 上下文 / 批大小 / 线程 =====
         new() { Group = "B · 上下文 / 批大小 / 线程", Key = "ctx-size", Name = "上下文长度", Flag = "--ctx-size", Type = ParamType.Value, DefaultValue = "4096", Comment = "上下文（prompt）长度，0=读模型默认" },
@@ -71,7 +69,7 @@ public static class ParamDefs
 
         // ===== 组 C · 聊天模板（serve 适用） =====
         // 注：--system-prompt 与 --alias 均不适用于 serve，已移除（alias 仅 cli 命令显示 API 名用，serve 走 API 自带）；采样(D)/思考(E) 已在下方重新加回（serve 实际支持这些参数）
-        new() { Group = "C · 聊天模板（serve 适用）", Key = "jinja", Name = "Jinja 模板", Flag = "--jinja", FlagOff = "--no-jinja", Type = ParamType.Bool, DefaultEnabled = true, Comment = "用 Jinja 模板引擎渲染聊天（Qwen3.8 必须留着，默认勾选否则启动报错）" },
+        new() { Group = "C · 聊天模板（serve 适用）", Key = "jinja", Name = "Jinja 模板", Flag = "--jinja", Type = ParamType.Bool, DefaultEnabled = false, Comment = "用 Jinja 模板引擎渲染聊天；Qwen3 默认不勾选（走 GGUF 内置官方模板），勾选可能导致 thinking 分流失效、只思考不回答" },
         new() { Group = "C · 聊天模板（serve 适用）", Key = "chat-template", Name = "聊天模板", Flag = "--chat-template", Type = ParamType.Value, DefaultValue = "", Comment = "自定义 jinja 聊天模板（内置模板名，如 llama3/deepseek）" },
 
         // ===== 组 D · 采样参数（serve 适用） =====
@@ -87,7 +85,7 @@ public static class ParamDefs
         new() { Group = "E · 推理 / 思考参数（serve 适用）", Key = "reasoning-budget", Name = "思考预算", Flag = "--reasoning-budget", Type = ParamType.Value, DefaultValue = "-1", Comment = "思考 token 预算（-1=不限, 0=立刻结束, N>0=预算值）" },
 
         // ===== 组 F · 推测解码（MTP 提速 decode） =====
-        new() { Group = "F · 推测解码", Key = "spec-type", Name = "推测解码类型", Flag = "--spec-type", Type = ParamType.Value, DefaultValue = "draft-mtp", Comment = "推测解码类型，含 draft-mtp（Qwen3.8 走这个）等" },
+        new() { Group = "F · 推测解码", Key = "spec-type", Name = "推测解码类型", Flag = "--spec-type", Type = ParamType.Value, DefaultValue = "none", Comment = "推测解码类型：none(关闭)/draft-mtp(仅 Qwen3 带 MTP 层的加速版可用，普通量化版无 MTP 层会启动崩溃)" },
         new() { Group = "F · 推测解码", Key = "spec-draft-model", Name = "草稿模型", Flag = "--spec-draft-model", Type = ParamType.Value, DefaultValue = "", Comment = "草稿模型路径" },
         new() { Group = "F · 推测解码", Key = "spec-draft-n-max", Name = "草稿 token 数", Flag = "--spec-draft-n-max", Type = ParamType.Value, DefaultValue = "3", Comment = "每次推测的草稿 token 数" },
 

@@ -1,6 +1,19 @@
 # LlamaCppLauncher
 
-> 一个 Windows 下的 **llama.cpp 图形化启动器（GUI Launcher）**。用表单可视化配置参数，一键拉起 `llama-server`（HTTP 推理服务），并实时显示进程输出与系统资源占用——告别记不住的命令行参数。
+> **当前版本：V1.2** ｜ 一个 Windows 下的 **llama.cpp 图形化启动器（GUI Launcher）**。用表单可视化配置参数，一键拉起 `llama-server`（HTTP 推理服务），并实时显示进程输出与系统资源占用——告别记不住的命令行参数。
+
+---
+
+## 版本与更新日志 / Version & Changelog
+
+### V1.2（2026-09-03）
+- **修复 · 参数构建"取反"逻辑**：移除 bool 参数的否定形式输出（`FlagOff`），未勾选的参数彻底不写入命令行，行为等价于"只写必要参数"的手写 bat；避免此前默认关闭 llama.cpp 原生加速项（`-fit off` / `--no-op-offload` / `-nkvo`）导致推理速度大幅下降（约慢 50 tok/s）。
+- **修复 · Jinja 模板默认关闭**：`--jinja` 由默认勾选改为默认不勾选。此前默认勾选会强制以 jinja 引擎渲染聊天模板，造成 Qwen3 等 thinking 模型"只思考不回答"的分流失效；默认走 GGUF 内置官方模板即恢复正常。
+- **修复 · 推测解码默认值**：`spec-type` 默认值由 `draft-mtp` 改为 `none`，避免普通量化版模型（不含 MTP 层）启动时 fatal 崩溃。
+- **配套**：`configs/default.json` 同步更新（`jinja`=关闭、`spec-type`=none）。
+
+### V1.1 / V1.0
+早期版本，提供基础 GUI 与参数配置能力，详见下方 Features。
 
 ---
 
@@ -67,10 +80,10 @@ bin/Release/net10.0-windows/win-x64/publish/LlamaCppLauncher.exe
 |----|------|
 | **A** · 模型与硬件分配 | GPU 层数、MoE 分配、多卡切分（split-mode / tensor-split / main-gpu）、Flash Attention、自动适配显存、加载模式、KV cache 类型、KV offload |
 | **B** · 上下文 / 批大小 / 线程 | ctx-size、n-predict、batch-size、ubatch-size、threads、threads-batch |
-| **C** · 聊天模板 | Jinja 模板（默认开启）、自定义 chat-template |
+| **C** · 聊天模板 | Jinja 模板（默认关闭，避免 Qwen3 思考分流失效）、自定义 chat-template |
 | **D** · 采样参数 | temp、top-k、top-p、min-p、repeat-penalty |
 | **E** · 推理 / 思考 | reasoning（on/off/auto）、reasoning-effort、reasoning-budget |
-| **F** · 推测解码 | spec-type、spec-draft-model、spec-draft-n-max（MTP 提速 decode） |
+| **F** · 推测解码 | spec-type（默认 none）、spec-draft-model、spec-draft-n-max（仅带 MTP 层的加速版模型可用） |
 | **H** · 服务器 / 网络 | host、port、api-key、timeout |
 
 > 参数定义集中在 `ParamDef.cs`，**增删参数只需修改此文件**，UI 会自动重绘，无需改动布局代码。
@@ -101,7 +114,15 @@ LlamaCppLauncher/
 
 # LlamaCppLauncher (English)
 
-> A **GUI launcher for llama.cpp** on Windows. Configure parameters visually through a form, launch `llama-server` (HTTP inference server) with one click, and monitor process output plus system resource usage in real time — no more memorizing command-line flags.
+> **Version: V1.2** — A **GUI launcher for llama.cpp** on Windows. Configure parameters visually through a form, launch `llama-server` (HTTP inference server) with one click, and monitor process output plus system resource usage in real time — no more memorizing command-line flags.
+
+## Version & Changelog
+
+### V1.2 (2026-09-03)
+- Fixed: removed negation/`FlagOff` output for bool params — unchecked params are omitted entirely, matching a hand-written bat (no longer silently disabling native accelerators like `-fit off`/`--no-op-offload`/`-nkvo`, which cost ~50 tok/s).
+- Fixed: `--jinja` is now **off by default** (was causing Qwen3 thinking models to "think but not answer" due to template mismatch).
+- Fixed: `spec-type` default changed `draft-mtp` → `none` (prevents fatal crash on non-MTP quantized models).
+- `configs/default.json` updated accordingly; new self-contained exe published.
 
 ## Features
 
@@ -158,10 +179,10 @@ bin/Release/net10.0-windows/win-x64/publish/LlamaCppLauncher.exe
 |-------|----------|
 | **A** · Model & hardware | GPU layers, MoE split, multi-GPU (split-mode / tensor-split / main-gpu), Flash Attention, auto-fit, load mode, KV cache type, KV offload |
 | **B** · Context / batch / threads | ctx-size, n-predict, batch-size, ubatch-size, threads, threads-batch |
-| **C** · Chat template | Jinja template (on by default), custom chat-template |
+| **C** · Chat template | Jinja template (off by default, avoids Qwen3 thinking breakdown), custom chat-template |
 | **D** · Sampling | temp, top-k, top-p, min-p, repeat-penalty |
 | **E** · Reasoning | reasoning (on/off/auto), reasoning-effort, reasoning-budget |
-| **F** · Speculative decoding | spec-type, spec-draft-model, spec-draft-n-max (MTP speedup) |
+| **F** · Speculative decoding | spec-type (default none), spec-draft-model, spec-draft-n-max (MTP-enabled models only) |
 | **H** · Server / network | host, port, api-key, timeout |
 
 > Parameter definitions live in `ParamDef.cs`; **add or remove a parameter by editing only this file** — the UI re-renders automatically.
